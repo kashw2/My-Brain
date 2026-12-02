@@ -40,6 +40,8 @@ VLANs split one switch into separate networks: a Frame from a VLAN 10 port only 
 
 ### Example
 
+![[Trunk Example|692]]
+
 Switch 1 and Switch 2 each have a device in VLAN 10 and one in VLAN 20:
 
 | Device  | Switch   | VLAN |
