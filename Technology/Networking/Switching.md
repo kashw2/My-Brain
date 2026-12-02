@@ -36,7 +36,7 @@ When a **[[OSI Model#Network Frame|Frame]]** arrives, the switch looks up its de
 
 A **Trunk** is one link, usually between two **[[#Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[#VLAN|VLANs]]** at once.[^cisco-dot1q][^wiki-vlan] The switch sending a Frame across it adds a tag with the Frame's VLAN number, so the switch at the other end knows which VLAN the Frame belongs to.[^cisco-dot1q]
 
-VLANs split one switch into separate networks: a Frame from a VLAN 10 port only goes to other VLAN 10 ports.[^wiki-vlan] Here are the two switches from the **[[#MAC Address Table]]** example, with VLANs added:
+VLANs split one switch into separate networks: a Frame from a VLAN 10 port only goes to other VLAN 10 ports.[^wiki-vlan] For example, Switch 1 and Switch 2 each have a device in VLAN 10 and one in VLAN 20:
 
 | Device  | Switch   | VLAN |
 | ------- | -------- | ---- |
@@ -45,7 +45,7 @@ VLANs split one switch into separate networks: a Frame from a VLAN 10 port only 
 | Laptop  | Switch 2 | 10   |
 | Server  | Switch 2 | 20   |
 
-Both VLANs have to cross the one cable on port 4. A Frame on its own has no field that says which VLAN it's in, so Switch 2 couldn't tell a VLAN 10 Frame from a VLAN 20 one.[^cisco-dot1q] Without a Trunk, the switches would need one cable per VLAN: 2 VLANs would need 2 cables, and 50 VLANs would need 50.[^wiki-vlan]
+The switches are connected by one cable, plugged into port 4 on Switch 1, so both VLANs have to cross that cable. A Frame on its own has no field that says which VLAN it's in, so Switch 2 couldn't tell a VLAN 10 Frame from a VLAN 20 one.[^cisco-dot1q] Without a Trunk, the switches would need one cable per VLAN: 2 VLANs would need 2 cables, and 50 VLANs would need 50.[^wiki-vlan]
 
 When the PC sends a Frame to the Laptop:
 1. The PC sends a normal Frame into Switch 1 on a VLAN 10 port.
