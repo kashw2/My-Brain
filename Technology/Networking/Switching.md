@@ -32,14 +32,39 @@ When a **[[OSI Model#Network Frame|Frame]]** arrives, the switch looks up its de
 
 ---
 
+## Trunk
+
+A **Trunk** is one link, usually between two **[[#Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[#VLAN|VLANs]]** at once.[^cisco-dot1q][^wiki-vlan] The switch sending a Frame across it adds a tag with the Frame's VLAN number, so the switch at the other end knows which VLAN the Frame belongs to.[^cisco-dot1q]
+
+VLANs split one switch into separate networks: a Frame from a VLAN 10 port only goes to other VLAN 10 ports.[^wiki-vlan] Here are the two switches from the **[[#MAC Address Table]]** example, with VLANs added:
+
+| Device  | Switch   | VLAN |
+| ------- | -------- | ---- |
+| PC      | Switch 1 | 10   |
+| Printer | Switch 1 | 20   |
+| Laptop  | Switch 2 | 10   |
+| Server  | Switch 2 | 20   |
+
+Both VLANs have to cross the one cable on port 4. A Frame on its own has no field that says which VLAN it's in, so Switch 2 couldn't tell a VLAN 10 Frame from a VLAN 20 one.[^cisco-dot1q] Without a Trunk, the switches would need one cable per VLAN: 2 VLANs would need 2 cables, and 50 VLANs would need 50.[^wiki-vlan]
+
+When the PC sends a Frame to the Laptop:
+1. The PC sends a normal Frame into Switch 1 on a VLAN 10 port.
+2. Switch 1 adds a tag saying VLAN 10 and sends the Frame across the Trunk on port 4.[^cisco-dot1q]
+3. Switch 2 reads the tag, removes it, and sends the Frame to the Laptop.[^cisco-dot1q] If it has to **[[#Flooding|flood]]**, it floods to VLAN 10 ports only, so the Server never gets a copy.[^wiki-vlan]
+
+The PC and Laptop never see the tag, because only the switches add and remove it.[^cisco-dot1q] The tag's format comes from the **802.1Q** standard.[^cisco-dot1q]
+
+---
+
 ## References
 
 [^wiki-switch]: [Wikipedia: Network switch](https://en.wikipedia.org/wiki/Network_switch) — a switch connects devices on a network, works at Layer 2, and learns the MAC addresses of connected devices so it only forwards data to the port of the destination device
 [^wiki-mac]: [Wikipedia: MAC address](https://en.wikipedia.org/wiki/MAC_address) — MAC addresses are 48 bits, identify a network interface, and are written as six groups of two hexadecimal digits
 [^wiki-bridge]: [Wikipedia: Bridging (networking)](https://en.wikipedia.org/wiki/Bridging_(networking)#Transparent_bridging) — the table records which port each address is reachable through, and an unknown destination is flooded to every port except the one it came in on
-[^wiki-vlan]: [Wikipedia: VLAN](https://en.wikipedia.org/wiki/VLAN) — a VLAN is a broadcast domain partitioned and isolated at Layer 2, and VLAN tagging lets a single trunk carry data for multiple VLANs
+[^wiki-vlan]: [Wikipedia: VLAN](https://en.wikipedia.org/wiki/VLAN) — a VLAN is a broadcast domain partitioned and isolated at Layer 2, separating ports into VLANs separates their traffic as if each group had its own switch, switches don't pass traffic between VLANs, VLAN tagging lets a single trunk carry data for multiple VLANs while without tagging each VLAN runs over its own cable, and trunks are often switch-to-switch links rather than links to hosts
 [^wiki-dot1q]: [Wikipedia: IEEE 802.1Q](https://en.wikipedia.org/wiki/IEEE_802.1Q) — 802.1Q adds a tag to each Frame to show which VLAN it belongs to
 [^wiki-stp]: [Wikipedia: Spanning Tree Protocol](https://en.wikipedia.org/wiki/Spanning_Tree_Protocol) — STP blocks ports on redundant links between switches to build a loop-free topology
 [^wiki-etherchannel]: [Wikipedia: EtherChannel](https://en.wikipedia.org/wiki/EtherChannel) — EtherChannel groups several physical Ethernet links into one logical link
 [^ciscopress-mac-table]: [Cisco Press: The MAC Address Table (7.3)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=6) — one port can have many MAC addresses, which is common when it connects to another switch (7.3.4), and a MAC address that turns up on a different port has its entry replaced, so each MAC address is only on one port, and a Frame whose destination MAC address is in the table goes out that port only, while one that isn't goes out every port except the one it came in on (7.3.2)
 [^ciscopress-mac-address]: [Cisco Press: Ethernet MAC Address (7.2)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=5) — a device discards a Frame whose destination MAC address doesn't match its own (7.2.3)
+[^cisco-dot1q]: [Cisco: Inter-Switch Link and IEEE 802.1Q Frame Format](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html) — a trunk carries traffic for multiple VLANs over the same link, a device knows which VLAN traffic belongs to from its VLAN tag, the trunking device inserts the tag into the original Frame before sending it over the trunk, the receiving end removes the tag and forwards the Frame to its VLAN, and 802.1Q is the IEEE standard for tagging Frames on a trunk
