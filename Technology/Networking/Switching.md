@@ -32,6 +32,14 @@ When a **[[OSI Model#Network Frame|Frame]]** arrives, the switch looks up its de
 
 ---
 
+## Flooding
+
+**Flooding** is sending a **[[OSI Model#Network Frame|Frame]]** out of every port except the one it arrived on.[^wiki-bridge]
+
+A switch floods when the destination MAC address isn't in its **[[#MAC Address Table]]**, so it doesn't know which port leads to the device. Sending a copy out of every port means the Frame still reaches the device, wherever it is.[^ciscopress-mac-table][^wiki-bridge] When that device replies, the switch learns its port, so later Frames to it go out of that one port only.[^wiki-bridge]
+
+---
+
 ## Trunk
 
 A **Trunk** is one link, usually between two **[[#Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[#VLAN|VLANs]]** at once.[^cisco-dot1q][^wiki-vlan] The switch sending a Frame across it adds a tag with the Frame's VLAN number, so the switch at the other end knows which VLAN the Frame belongs to.[^cisco-dot1q]
@@ -73,7 +81,7 @@ Inserting the tag changes the Frame, so Switch 1 recalculates the FCS before sen
 
 [^wiki-switch]: [Wikipedia: Network switch](https://en.wikipedia.org/wiki/Network_switch) — a switch connects devices on a network, works at Layer 2, and learns the MAC addresses of connected devices so it only forwards data to the port of the destination device
 [^wiki-mac]: [Wikipedia: MAC address](https://en.wikipedia.org/wiki/MAC_address) — MAC addresses are 48 bits, identify a network interface, and are written as six groups of two hexadecimal digits
-[^wiki-bridge]: [Wikipedia: Bridging (networking)](https://en.wikipedia.org/wiki/Bridging_(networking)#Transparent_bridging) — the table records which port each address is reachable through, and an unknown destination is flooded to every port except the one it came in on
+[^wiki-bridge]: [Wikipedia: Bridging (networking)](https://en.wikipedia.org/wiki/Bridging_(networking)#Transparent_bridging) — the table records which port each address is reachable through, an unknown destination is flooded to every port except the one it came in on, the destination device gets the flooded Frame and replies, and that reply creates its entry so later Frames go out of one port only
 [^wiki-vlan]: [Wikipedia: VLAN](https://en.wikipedia.org/wiki/VLAN) — a VLAN is a broadcast domain partitioned and isolated at Layer 2, separating ports into VLANs separates their traffic as if each group had its own switch, switches don't pass traffic between VLANs, VLAN tagging lets a single trunk carry data for multiple VLANs while without tagging each VLAN runs over its own cable, and trunks are often switch-to-switch links rather than links to hosts
 [^wiki-dot1q]: [Wikipedia: IEEE 802.1Q](https://en.wikipedia.org/wiki/IEEE_802.1Q) — 802.1Q adds a tag to each Frame to show which VLAN it belongs to
 [^wiki-stp]: [Wikipedia: Spanning Tree Protocol](https://en.wikipedia.org/wiki/Spanning_Tree_Protocol) — STP blocks ports on redundant links between switches to build a loop-free topology
