@@ -68,7 +68,7 @@ When the PC sends a Frame to the Laptop:
 
 The PC and Laptop never see the tag, because only the switches add and remove it.[^cisco-dot1q] The tag's format comes from the **802.1Q** standard.[^cisco-dot1q]
 
-The tag is 4 bytes inserted into the Frame's existing header, between the source MAC address and the Type/Length field:[^cisco-dot1q]
+The tag is 4 bytes inserted into the **[[OSI Model#Network Frame|Frame's existing header]]**, between the source MAC address and the Type/Length field:[^cisco-dot1q]
 
 | Destination MAC | Source MAC | **802.1Q tag (4 bytes)** | Type/Length | Data | FCS |
 | --------------- | ---------- | ------------------------ | ----------- | ---- | --- |

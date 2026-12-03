@@ -79,6 +79,8 @@ A Network Frame (commonly referred to as a **Frame**) is the **[[#^d95b46|PDU]]*
 - Source MAC Address
 - Destination MAC Address[^wiki-eth]
 As well as a payload consisting of a single **[[#Packet]]**
+
+On a **[[Switching#Trunk|Trunk]]**, a switch also inserts an 802.1Q VLAN tag into this header.[^cisco-dot1q]
 ### Packet
 A **Packet** is the **[[#^d95b46|PDU]]** that exists at the **[[#3. Network Layer|Network Layer]]**. It consists of a single header with information on the:
 - Source IP Address
@@ -163,3 +165,4 @@ On the receiving side the process runs in reverse. Each layer reads and removes 
 [^rfc1812]: [RFC 1812: Requirements for IP Version 4 Routers](https://www.rfc-editor.org/rfc/rfc1812#section-5.2.4.3) — routers choose where to send a Packet using its destination IP address
 [^rfc6409]: [RFC 6409: Message Submission for Mail](https://www.rfc-editor.org/rfc/rfc6409#section-3.1) — mail clients submit on port 587, while relay between servers stays on port 25
 [^rfc8314]: [RFC 8314: Cleartext Considered Obsolete](https://www.rfc-editor.org/rfc/rfc8314#section-3.3) — port 465 for submission over TLS
+[^cisco-dot1q]: [Cisco: Inter-Switch Link and IEEE 802.1Q Frame Format](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html) — on a trunk, the trunking device inserts an 802.1Q tag into the original Ethernet Frame's header
