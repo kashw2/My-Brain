@@ -63,7 +63,7 @@ The switches are connected by one cable, plugged into port 4 on Switch 1, so bot
 
 When the PC sends a Frame to the Laptop:
 1. The PC sends a normal Frame into Switch 1 on a VLAN 10 port.
-2. Switch 1 adds a tag saying VLAN 10 and sends the Frame across the Trunk on port 4.[^cisco-dot1q]
+2. Switch 1 inserts a tag saying VLAN 10 into the Frame, recalculates the FCS, and sends the Frame across the Trunk on port 4.[^cisco-dot1q]
 3. Switch 2 reads the tag, removes it, and sends the Frame to the Laptop.[^cisco-dot1q] If it has to **[[#Flooding|flood]]**, it floods to VLAN 10 ports only, so the Server never gets a copy.[^wiki-vlan]
 
 The PC and Laptop never see the tag, because only the switches add and remove it.[^cisco-dot1q] The tag's format comes from the **802.1Q** standard.[^cisco-dot1q]
