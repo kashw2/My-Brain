@@ -123,7 +123,7 @@
       "wslDistroOverridesByHost": {},
       "cliPath": "",
       "cliPathsByHost": {},
-      "enabled": false,
+      "enabled": true,
       "environmentHash": "",
       "environmentVariables": "",
       "modelAliases": {},
