@@ -42,38 +42,22 @@ A switch floods when the destination MAC address isn't in its **[[#MAC Address T
 
 ## Trunk
 
-A **Trunk** is one link, usually between two **[[#Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[#VLAN|VLANs]]** at once.[^cisco-dot1q][^wiki-vlan] The switch sending a Frame across it adds a tag with the Frame's VLAN number, so the switch at the other end knows which VLAN the Frame belongs to.[^cisco-dot1q]
+A **Trunk** is one link, usually between two **[[#Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[#VLAN|VLANs]]**.[^cisco-dot1q][^wiki-vlan] Without one, the switches would need a separate cable for each VLAN.[^wiki-vlan]
 
-VLANs split one switch into separate networks: a Frame from a VLAN 10 port only goes to other VLAN 10 ports.[^wiki-vlan]
+A Frame has no field saying which VLAN it belongs to, so the sending switch inserts an **802.1Q** tag holding the VLAN number. The switch at the other end reads the tag, removes it, and only forwards the Frame to ports in that VLAN.[^cisco-dot1q][^wiki-vlan] End devices never see the tag.[^cisco-dot1q]
+
+The tag is 4 bytes, inserted into the **[[OSI Model#Network Frame|Frame's header]]** after the source MAC address. Because the Frame changes, the FCS is recalculated.[^cisco-dot1q]
+
+| Destination MAC | Source MAC | **802.1Q tag (4 bytes)** | Type/Length | Data | FCS |
+| --------------- | ---------- | ------------------------ | ----------- | ---- | --- |
 
 ### Example
 
 ![[Trunk Example|692]]
 
-Switch 1 and Switch 2 each have a device in VLAN 10 and one in VLAN 20:
-
-| Device  | Switch   | VLAN |
-| ------- | -------- | ---- |
-| PC      | Switch 1 | 10   |
-| Printer | Switch 1 | 20   |
-| Laptop  | Switch 2 | 10   |
-| Server  | Switch 2 | 20   |
-
-The switches are connected by one cable, plugged into port 4 on Switch 1, so both VLANs have to cross that cable. A Frame on its own has no field that says which VLAN it's in, so Switch 2 couldn't tell a VLAN 10 Frame from a VLAN 20 one.[^cisco-dot1q] Without a Trunk, the switches would need one cable per VLAN: 2 VLANs would need 2 cables, and 50 VLANs would need 50.[^wiki-vlan]
-
-When the PC sends a Frame to the Laptop:
-1. The PC sends a normal Frame into Switch 1 on a VLAN 10 port.
-2. Switch 1 inserts a tag saying VLAN 10 into the Frame, recalculates the FCS, and sends the Frame across the Trunk on port 4.[^cisco-dot1q]
-3. Switch 2 reads the tag, removes it, and sends the Frame to the Laptop.[^cisco-dot1q] If it has to **[[#Flooding|flood]]**, it floods to VLAN 10 ports only, so the Server never gets a copy.[^wiki-vlan]
-
-The PC and Laptop never see the tag, because only the switches add and remove it.[^cisco-dot1q] The tag's format comes from the **802.1Q** standard.[^cisco-dot1q]
-
-The tag is 4 bytes inserted into the **[[OSI Model#Network Frame|Frame's existing header]]**, between the source MAC address and the Type/Length field:[^cisco-dot1q]
-
-| Destination MAC | Source MAC | **802.1Q tag (4 bytes)** | Type/Length | Data | FCS |
-| --------------- | ---------- | ------------------------ | ----------- | ---- | --- |
-
-Inserting the tag changes the Frame, so Switch 1 recalculates the FCS before sending it, and Switch 2 removes the tag at the other end.[^cisco-dot1q]
+The PC and Laptop are both in VLAN 10, on different switches. When the PC sends the Laptop a Frame:
+1. Switch 1 adds a VLAN 10 tag and sends the Frame across the Trunk.[^cisco-dot1q]
+2. Switch 2 removes the tag and sends the Frame to the Laptop. The Server, in VLAN 20, never gets a copy.[^cisco-dot1q][^wiki-vlan]
 
 ### Native VLAN
 
