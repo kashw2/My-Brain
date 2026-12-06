@@ -63,6 +63,8 @@ The PC and Laptop are both in VLAN 10, on different switches. When the PC sends 
 
 The **Native VLAN** is the one VLAN whose Frames cross a Trunk without an 802.1Q tag. Frames from every other VLAN are tagged.[^cisco-dot1q] When a switch receives a Frame on a Trunk with no tag, it treats the Frame as part of the native VLAN.[^wiki-dot1q] Both ends of a Trunk must be set to the same native VLAN.[^cisco-dot1q]
 
+![[Native VLAN Example|692]]
+
 ---
 
 ## References
