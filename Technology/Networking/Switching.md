@@ -28,7 +28,7 @@ When a **[[OSI Model#Network Frame|Frame]]** arrives, the switch looks up its de
 - **Found:** the Frame goes out of that port only.[^ciscopress-mac-table]
 - **Not found:** the switch **[[#Flooding|floods]]** it.[^ciscopress-mac-table] Each device that gets a copy discards it unless the destination MAC address is its own.[^ciscopress-mac-address]
 
-![[MAC Address Table Lookup|692]]
+![[MAC Address Table Lookup]]
 
 ---
 
