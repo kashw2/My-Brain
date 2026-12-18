@@ -69,6 +69,8 @@ The **Native VLAN** is the one VLAN whose Frames cross a Trunk without an 802.1Q
 
 ## Spanning Tree
 
+Spanning Tree protocol is used to prevent circular forwarding of frames to and from switches. The most common ways that this can happen are when two switches are connected by two links, an active and a backup and a switch floods. In this case the first switch 
+
 ## References
 
 [^wiki-switch]: [Wikipedia: Network switch](https://en.wikipedia.org/wiki/Network_switch) — a switch connects devices on a network, works at Layer 2, and learns the MAC addresses of connected devices so it only forwards data to the port of the destination device
