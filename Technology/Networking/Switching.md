@@ -67,6 +67,8 @@ The **Native VLAN** is the one VLAN whose Frames cross a Trunk without an 802.1Q
 
 ---
 
+## Spanning Tree
+
 ## References
 
 [^wiki-switch]: [Wikipedia: Network switch](https://en.wikipedia.org/wiki/Network_switch) — a switch connects devices on a network, works at Layer 2, and learns the MAC addresses of connected devices so it only forwards data to the port of the destination device
