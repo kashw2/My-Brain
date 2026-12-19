@@ -3,6 +3,7 @@
  - **[[#MAC Address]]**: A 48-bit address that identifies a network interface, written as six pairs of hexadecimal digits such as `AA:AA:AA:AA:AA:AA`[^wiki-mac]
  - **[[#MAC Address Table]]**: The switch's list of which port each MAC address is reachable through[^wiki-bridge]
  - **[[#Flooding]]**: Sending a Frame out of every port except the one it arrived on[^wiki-bridge]
+ - **[[#Broadcast]]**: A Frame addressed to every device on the local network, with the destination MAC address `FF:FF:FF:FF:FF:FF`[^ciscopress-mac-address]
  - **[[#VLAN]]**: A separate local network created on a switch, isolated from the others at **[[OSI Model#2. Data Link Layer|Layer 2]]**[^wiki-vlan]
  - **[[#Trunk]]**: A single link that carries Frames for several VLANs, with each Frame tagged with its VLAN (802.1Q)[^wiki-vlan][^wiki-dot1q]
  - **[[#Spanning Tree]]**: A protocol that blocks redundant links between switches so Frames can't loop[^wiki-stp]
@@ -40,6 +41,28 @@ A switch floods when the destination MAC address isn't in its **[[#MAC Address T
 
 ---
 
+## Broadcast
+
+A **Broadcast** is a **[[OSI Model#Network Frame|Frame]]** addressed to every device on the local network. Its destination **[[#MAC Address]]** is `FF:FF:FF:FF:FF:FF`, which is all 48 bits set to `1`.[^ciscopress-mac-address]
+
+- **The switch always [[#Flooding|floods]] it** out of every port except the one it arrived on.[^ciscopress-mac-address]
+- **Every device accepts it.** A device keeps a Frame addressed to its own MAC address or to the broadcast address, and ignores the rest.[^wiki-broadcast-domain] So a Broadcast is read by every device, not just one.[^ciscopress-mac-address]
+
+A Broadcast reaches every device in its **[[#VLAN]]** and stops there. Routers don't forward it, and each VLAN is separate. The area a Broadcast can reach is called a **broadcast domain**.[^ciscopress-mac-address][^wiki-broadcast-domain]
+
+### What a Device Does With One
+
+A Broadcast is the sender looking for someone, like asking a question out loud to a room. Each device that gets one:
+1. Accepts it, because it's addressed to the broadcast address.[^wiki-broadcast-domain]
+2. Unwraps the Frame and passes the contents up to the protocol they're for, such as **[[Routing#ARP|ARP]]**.[^ciscopress-mac-address]
+3. Checks whether the message is about itself. Almost every device finds it isn't, and drops it.
+
+An **[[Routing#ARP|ARP]]** request is sent as a Broadcast, because the sender doesn't know the MAC address it's asking for yet.[^ciscopress-mac-address][^rfc826] It asks something like "Who has `192.168.1.1`?". Every device checks whether that's its own IP address, and only the device that has it replies, straight to the sender. A device that already has the sender in its ARP table updates that entry with the sender's MAC address, but the other devices don't add one.[^rfc826]
+
+Ignoring a Broadcast still takes work, because every device has to read it first.[^ciscopress-mac-address] In a **[[#Spanning Tree|loop]]**, the copies keep circling and pile up into a **broadcast storm**, which can use up so much of the network that normal traffic can't get through.[^wiki-broadcast-storm]
+
+---
+
 ## Trunk
 
 A **Trunk** is one link, usually between two **[[#Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[#VLAN|VLANs]]**.[^cisco-dot1q][^wiki-vlan] Without one, the switches would need a separate cable for each VLAN.[^wiki-vlan]
@@ -69,7 +92,7 @@ The **Native VLAN** is the one VLAN whose Frames cross a Trunk without an 802.1Q
 
 ## Spanning Tree
 
-Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from being forwarded in a circle between **[[#Switch|switches]]**.[^wiki-stp] This can happen whenever there's more than one path between switches, such as two switches connected by two links. When the first switch **[[#Flooding|floods]]** a Frame (a broadcast, or a destination **[[#MAC Address]]** not in its **[[#MAC Address Table]]**), it goes out both links. The second switch floods each copy too, including back out the other link, so the Frame returns to the first switch, which floods it again, and the loop never ends.
+Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from being forwarded in a circle between **[[#Switch|switches]]**.[^wiki-stp] This can happen whenever there's more than one path between switches, such as two switches connected by two links. When the first switch **[[#Flooding|floods]]** a Frame (a **[[#Broadcast|broadcast]]**, or a destination **[[#MAC Address]]** not in its **[[#MAC Address Table]]**), it goes out both links. The second switch floods each copy too, including back out the other link, so the Frame returns to the first switch, which floods it again, and the loop never ends.
 
 ---
 ## References
@@ -82,5 +105,8 @@ Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from bein
 [^wiki-stp]: [Wikipedia: Spanning Tree Protocol](https://en.wikipedia.org/wiki/Spanning_Tree_Protocol) — STP blocks ports on redundant links between switches to build a loop-free topology
 [^wiki-etherchannel]: [Wikipedia: EtherChannel](https://en.wikipedia.org/wiki/EtherChannel) — EtherChannel groups several physical Ethernet links into one logical link
 [^ciscopress-mac-table]: [Cisco Press: The MAC Address Table (7.3)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=6) — one port can have many MAC addresses, which is common when it connects to another switch (7.3.4), and a MAC address that turns up on a different port has its entry replaced, so each MAC address is only on one port, and a Frame whose destination MAC address is in the table goes out that port only, while one that isn't goes out every port except the one it came in on (7.3.2)
-[^ciscopress-mac-address]: [Cisco Press: Ethernet MAC Address (7.2)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=5) — a device discards a Frame whose destination MAC address doesn't match its own (7.2.3)
+[^ciscopress-mac-address]: [Cisco Press: Ethernet MAC Address (7.2)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=5) — a device discards a Frame whose destination MAC address doesn't match its own (7.2.3), and a broadcast Frame has the destination MAC address FF-FF-FF-FF-FF-FF (48 1s), is received and processed by every device, is flooded out every switch port except the incoming one, is not forwarded by a router, and is how ARP requests are sent (7.2.5)
 [^cisco-dot1q]: [Cisco: Inter-Switch Link and IEEE 802.1Q Frame Format](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html) — a trunk carries traffic for multiple VLANs over the same link, a device knows which VLAN traffic belongs to from its VLAN tag, the trunking device inserts the tag into the original Frame before sending it over the trunk, the receiving end removes the tag and forwards the Frame to its VLAN, 802.1Q is the IEEE standard for tagging Frames on a trunk, the tag is 4 bytes inserted in the original Ethernet header between the source address and Type/Length fields, because the Frame changes the trunking device recalculates the FCS, 802.1Q doesn't tag Frames on the native VLAN but tags all others, and both ends of a trunk must be set to the same native VLAN
+[^wiki-broadcast-domain]: [Wikipedia: Broadcast domain](https://en.wikipedia.org/wiki/Broadcast_domain) — each node ignores any Frame not addressed to its own MAC address or the broadcast address, routers form the boundaries between broadcast domains, and a VLAN defines a broadcast domain
+[^rfc826]: [RFC 826: An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826) — an ARP request is broadcast to find the hardware (MAC) address for a protocol (IP) address, only the station that is the target protocol address adds the sender to its table and sends a reply to the sender, and a station that already has an entry for the sender replaces the old hardware address with the new one
+[^wiki-broadcast-storm]: [Wikipedia: Broadcast storm](https://en.wikipedia.org/wiki/Broadcast_storm) — a broadcast storm is an accumulation of broadcast traffic that can use so much of the network it can no longer carry normal traffic, most commonly caused by a switching loop, where switches repeatedly rebroadcast broadcasts because a Frame has no TTL
