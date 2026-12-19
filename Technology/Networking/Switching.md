@@ -71,6 +71,7 @@ The **Native VLAN** is the one VLAN whose Frames cross a Trunk without an 802.1Q
 
 Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from being forwarded in a circle between **[[#Switch|switches]]**.[^wiki-stp] This can happen whenever there's more than one path between switches, such as two switches connected by two links. When the first switch **[[#Flooding|floods]]** a Frame (a broadcast, or a destination **[[#MAC Address]]** not in its **[[#MAC Address Table]]**), it goes out both links. The second switch floods each copy too, including back out the other link, so the Frame returns to the first switch, which floods it again, and the loop never ends.
 
+---
 ## References
 
 [^wiki-switch]: [Wikipedia: Network switch](https://en.wikipedia.org/wiki/Network_switch) — a switch connects devices on a network, works at Layer 2, and learns the MAC addresses of connected devices so it only forwards data to the port of the destination device

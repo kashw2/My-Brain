@@ -27,7 +27,7 @@
 	- **2.2.e** Network appliances
 - **2.3** Validate the accuracy of network documentation using CDP and LLDP
 - **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output
-- **2.5** Configure operations of the Rapid Per VLAN Spanning Tree Protocol (Rapid PVST+)
+- **2.5** Configure operations of the Rapid Per VLAN [[Switching#Spanning Tree|Spanning Tree Protocol]] (Rapid PVST+)
 	- **2.5.a** Root port, root bridge (primary/secondary), and other port names
 	- **2.5.b** Port states and roles
 	- **2.5.c** PortFast
