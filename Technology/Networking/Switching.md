@@ -57,7 +57,17 @@ A Broadcast is the sender looking for someone, like asking a question out loud t
 2. Unwraps the Frame and passes the contents up to the protocol they're for, such as **[[Routing#ARP|ARP]]**.[^ciscopress-mac-address]
 3. Checks whether the message is about itself. Almost every device finds it isn't, and drops it.
 
-An **[[Routing#ARP|ARP]]** request is sent as a Broadcast, because the sender doesn't know the MAC address it's asking for yet.[^ciscopress-mac-address][^rfc826] It asks something like "Who has `192.168.1.1`?". Every device checks whether that's its own IP address, and only the device that has it replies, straight to the sender. A device that already has the sender in its ARP table updates that entry with the sender's MAC address, but the other devices don't add one.[^rfc826]
+#### Example: ARP Request
+
+The PC (`192.168.1.38`) wants to send a Frame to the Home router (`192.168.1.1`), but doesn't know the router's MAC address yet. So it sends an **[[Routing#ARP|ARP]]** request as a Broadcast, asking "Who has `192.168.1.1`?".[^ciscopress-mac-address][^rfc826]
+
+| Device      | IP address     | Is it `192.168.1.1`? | What it does                                          |
+| ----------- | -------------- | -------------------- | ----------------------------------------------------- |
+| Printer     | `192.168.1.20` | No                   | Drops it                                              |
+| Laptop      | `192.168.1.42` | No                   | Drops it                                              |
+| Home router | `192.168.1.1`  | Yes                  | Replies straight to the PC with `EE:EE:EE:EE:EE:EE` |
+
+The router is the only one that replies.[^rfc826] If the Printer or Laptop already had the PC in its ARP table, it would update that entry with the PC's MAC address, but it wouldn't add a new one.[^rfc826]
 
 Ignoring a Broadcast still takes work, because every device has to read it first.[^ciscopress-mac-address] In a **[[#Spanning Tree|loop]]**, the copies keep circling and pile up into a **broadcast storm**, which can use up so much of the network that normal traffic can't get through.[^wiki-broadcast-storm]
 
