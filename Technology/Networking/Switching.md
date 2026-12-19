@@ -57,17 +57,7 @@ A Broadcast is the sender looking for someone, like asking a question out loud t
 2. Unwraps the Frame and passes the contents up to the protocol they're for, such as **[[Routing#ARP|ARP]]**.[^ciscopress-mac-address]
 3. Checks whether the message is about itself. Almost every device finds it isn't, and drops it.
 
-#### Example: ARP Request
-
-The PC (`192.168.1.38`) wants to send a Frame to the Home router (`192.168.1.1`), but doesn't know the router's MAC address yet. So it sends an **[[Routing#ARP|ARP]]** request as a Broadcast, asking "Who has `192.168.1.1`?".[^ciscopress-mac-address][^rfc826]
-
-| Device      | IP address     | Is it `192.168.1.1`? | What it does                                          |
-| ----------- | -------------- | -------------------- | ----------------------------------------------------- |
-| Printer     | `192.168.1.20` | No                   | Drops it                                              |
-| Laptop      | `192.168.1.42` | No                   | Drops it                                              |
-| Home router | `192.168.1.1`  | Yes                  | Replies straight to the PC with `EE:EE:EE:EE:EE:EE` |
-
-The router is the only one that replies.[^rfc826] If the Printer or Laptop already had the PC in its ARP table, it would update that entry with the PC's MAC address, but it wouldn't add a new one.[^rfc826]
+![[Routing#ARP Request Example]]
 
 Ignoring a Broadcast still takes work, because every device has to read it first.[^ciscopress-mac-address] In a **[[#Spanning Tree|loop]]**, the copies keep circling and pile up into a **broadcast storm**, which can use up so much of the network that normal traffic can't get through.[^wiki-broadcast-storm]
 
@@ -118,5 +108,4 @@ Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from bein
 [^ciscopress-mac-address]: [Cisco Press: Ethernet MAC Address (7.2)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=5) — a device discards a Frame whose destination MAC address doesn't match its own (7.2.3), and a broadcast Frame has the destination MAC address FF-FF-FF-FF-FF-FF (48 1s), is received and processed by every device, is flooded out every switch port except the incoming one, is not forwarded by a router, and is how ARP requests are sent (7.2.5)
 [^cisco-dot1q]: [Cisco: Inter-Switch Link and IEEE 802.1Q Frame Format](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html) — a trunk carries traffic for multiple VLANs over the same link, a device knows which VLAN traffic belongs to from its VLAN tag, the trunking device inserts the tag into the original Frame before sending it over the trunk, the receiving end removes the tag and forwards the Frame to its VLAN, 802.1Q is the IEEE standard for tagging Frames on a trunk, the tag is 4 bytes inserted in the original Ethernet header between the source address and Type/Length fields, because the Frame changes the trunking device recalculates the FCS, 802.1Q doesn't tag Frames on the native VLAN but tags all others, and both ends of a trunk must be set to the same native VLAN
 [^wiki-broadcast-domain]: [Wikipedia: Broadcast domain](https://en.wikipedia.org/wiki/Broadcast_domain) — each node ignores any Frame not addressed to its own MAC address or the broadcast address, routers form the boundaries between broadcast domains, and a VLAN defines a broadcast domain
-[^rfc826]: [RFC 826: An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826) — an ARP request is broadcast to find the hardware (MAC) address for a protocol (IP) address, only the station that is the target protocol address adds the sender to its table and sends a reply to the sender, and a station that already has an entry for the sender replaces the old hardware address with the new one
 [^wiki-broadcast-storm]: [Wikipedia: Broadcast storm](https://en.wikipedia.org/wiki/Broadcast_storm) — a broadcast storm is an accumulation of broadcast traffic that can use so much of the network it can no longer carry normal traffic, most commonly caused by a switching loop, where switches repeatedly rebroadcast broadcasts because a Frame has no TTL
