@@ -96,6 +96,82 @@ Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from bein
 
 ![[Spanning Tree Example|692]]
 
+### Root Bridge
+
+The **Root Bridge** is the switch at the centre of the tree. Every other switch works out its best path to it.[^wiki-stp] The switch with the lowest **Bridge ID** becomes the Root Bridge.[^wiki-stp]
+
+A Bridge ID has two parts, compared in this order:[^wiki-stp]
+1. **Priority:** a number you can set. The default is `32768`, and it can only be set in multiples of `4096`.[^wiki-stp][^cisco-stp-config]
+2. **MAC Address:** the switch's own **[[#MAC Address]]**. It's only compared if the priorities tie.[^wiki-stp]
+
+Rapid PVST+ runs a separate Spanning Tree for each **[[#VLAN]]**, so each VLAN elects its own Root Bridge.[^cisco-stp-config] To tell them apart, part of the priority field holds the VLAN ID (the **extended system ID**).[^cisco-stp-config] So a switch with the default priority shows `32768 + 10 = 32778` on VLAN 10.
+
+#### Election
+
+Switches send each other **BPDUs** (Bridge Protocol Data Units) every 2 seconds. Each BPDU carries the Bridge ID of the switch the sender thinks is the Root Bridge.[^wiki-stp][^cisco-stp-config]
+1. When the switches power up, each one acts as the Root Bridge.[^cisco-stp-config]
+2. When a switch receives a BPDU naming a lower Bridge ID, it keeps that better information and stops claiming to be root.[^cisco-stp-config]
+3. Its own BPDUs then name the new root, so the lowest Bridge ID spreads from switch to switch until they all agree.
+
+| Switch | Priority | MAC Address         |
+| ------ | -------- | ------------------- |
+| SW1    | 32768    | `00:1A:00:00:00:03` |
+| SW2    | 32768    | `00:1A:00:00:00:01` |
+| SW3    | 32768    | `00:1A:00:00:00:02` |
+
+The priorities tie, so the lowest MAC Address decides it: **SW2 becomes the Root Bridge**.[^wiki-stp]
+
+#### Primary and Secondary
+
+With the defaults, the Root Bridge is whichever switch has the lowest MAC Address, so admins choose the root themselves by lowering its priority:[^wiki-stp]
+- `spanning-tree vlan 10 root primary` sets the switch's priority for VLAN 10 to `24576`[^cisco-stp-config]
+- `spanning-tree vlan 10 root secondary` sets it to `28672`[^cisco-stp-config]
+
+`28672` is still lower than the default `32768`, so if the primary fails, the secondary has the next lowest Bridge ID and becomes the Root Bridge.[^wiki-stp][^cisco-stp-config]
+
+### Root Port
+
+A **Root Port** is the one port on a non-root **[[#Switch]]** with the best path to the **[[#Root Bridge]]**. Every switch except the root bridge has exactly one, and the root bridge has none.[^wiki-stp][^cisco-rstp]
+
+"Best" means the lowest **root path cost**. Each link has a cost, and a switch adds the cost of its own link to the cost its neighbour reports, so the root path cost is the total along the way to the root.[^wiki-stp] Faster links cost less:[^wiki-stp]
+
+| Speed    | Cost |
+| -------- | ---- |
+| 10 Mbps  | 100  |
+| 100 Mbps | 19   |
+| 1 Gbps   | 4    |
+| 10 Gbps  | 2    |
+
+If two ports tie on cost, the switch picks the port whose neighbour has the lower Bridge ID. If that ties too, because both links go to the same neighbour, it picks the one connected to the neighbour's lower port ID.[^wiki-stp]
+
+### Designated Port
+
+Each link has one **Designated Port**: the end that can send the best path to the root onto that link, which is the end with the lowest root path cost. It forwards **[[OSI Model#Network Frame|Frames]]** onto the link.[^cisco-rstp][^wiki-stp] If both ends tie on cost, the switch with the lower Bridge ID wins.[^wiki-stp]
+
+On a link from the root bridge, the root's end is the Designated Port, because its root path cost is 0 and no other port can beat it.[^wiki-stp][^cisco-rstp]
+
+### Alternate Port
+
+A port that is neither a Root Port nor a Designated Port becomes an **Alternate Port**. It's blocked: it doesn't forward Frames or learn MAC addresses.[^cisco-rstp][^wiki-stp] It still receives BPDUs, and it's a backup path to the root bridge, so it can take over if the Root Port fails.[^cisco-rstp][^wiki-stp]
+
+Only one end of a blocked link is blocked. The other end is still a Designated Port, and one blocked end is enough to break the loop.[^wiki-stp]
+
+### Port Role Example
+
+Three switches are connected in a triangle. All three links are 1 Gbps (cost 4). SW1 has the lowest Bridge ID, and SW2's Bridge ID is lower than SW3's.
+
+| Link    | SW1 end    | SW2 end    | SW3 end                 |
+| ------- | ---------- | ---------- | ----------------------- |
+| SW1–SW2 | Designated | Root Port  |                         |
+| SW1–SW3 | Designated |            | Root Port               |
+| SW2–SW3 |            | Designated | **Alternate (blocked)** |
+
+1. **SW1 is the root bridge**, because it has the lowest Bridge ID.
+2. **Root Ports:** SW2 and SW3 each reach SW1 directly for a cost of 4, so on each, the port facing SW1 is the Root Port.
+3. **SW1's ends are Designated Ports**, because the root's cost is 0.
+4. **The SW2–SW3 link:** both ends have a root path cost of 4, so they tie. SW2 has the lower Bridge ID, so its end is the Designated Port.
+5. **SW3's end is left over**, so it becomes an Alternate Port and is blocked. The triangle no longer has a loop.
+
 ---
 ## References
 
@@ -104,10 +180,12 @@ Spanning Tree Protocol prevents **[[OSI Model#Network Frame|Frames]]** from bein
 [^wiki-bridge]: [Wikipedia: Bridging (networking)](https://en.wikipedia.org/wiki/Bridging_(networking)#Transparent_bridging) — the table records which port each address is reachable through, an unknown destination is flooded to every port except the one it came in on, the destination device gets the flooded Frame and replies, and that reply creates its entry so later Frames go out of one port only
 [^wiki-vlan]: [Wikipedia: VLAN](https://en.wikipedia.org/wiki/VLAN) — a VLAN is a broadcast domain partitioned and isolated at Layer 2, separating ports into VLANs separates their traffic as if each group had its own switch, switches don't pass traffic between VLANs, VLAN tagging lets a single trunk carry data for multiple VLANs while without tagging each VLAN runs over its own cable, and trunks are often switch-to-switch links rather than links to hosts
 [^wiki-dot1q]: [Wikipedia: IEEE 802.1Q](https://en.wikipedia.org/wiki/IEEE_802.1Q) — 802.1Q adds a tag to each Frame to show which VLAN it belongs to, and a Frame without a VLAN tag is assumed to be on the native VLAN
-[^wiki-stp]: [Wikipedia: Spanning Tree Protocol](https://en.wikipedia.org/wiki/Spanning_Tree_Protocol) — STP blocks ports on redundant links between switches to build a loop-free topology
+[^wiki-stp]: [Wikipedia: Spanning Tree Protocol](https://en.wikipedia.org/wiki/Spanning_Tree_Protocol) — STP blocks ports on redundant links between switches to build a loop-free topology; the root bridge is the bridge with the lowest bridge ID, which is the bridge priority followed by the MAC address, with MAC addresses compared only if the priorities are equal; the default priority is 32,768 and can only be set in multiples of 4096; BPDUs are exchanged every 2 seconds by default; every non-root bridge assigns one root port, each switch adds the cost of its own path to the cost received from its neighbours, the 802.1D-1998 path costs are 100 for 10 Mbit/s, 19 for 100 Mbit/s, 4 for 1 Gbit/s and 2 for 10 Gbit/s, root port ties are broken by the lowest sender bridge ID and then the lowest sender port ID, on a segment the bridge with the lower bridge ID provides the designated port when costs tie, ports that are neither root nor designated are blocked and send or receive no user data, and BPDUs are still received in the blocking state
 [^wiki-etherchannel]: [Wikipedia: EtherChannel](https://en.wikipedia.org/wiki/EtherChannel) — EtherChannel groups several physical Ethernet links into one logical link
 [^ciscopress-mac-table]: [Cisco Press: The MAC Address Table (7.3)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=6) — one port can have many MAC addresses, which is common when it connects to another switch (7.3.4), and a MAC address that turns up on a different port has its entry replaced, so each MAC address is only on one port, and a Frame whose destination MAC address is in the table goes out that port only, while one that isn't goes out every port except the one it came in on (7.3.2)
 [^ciscopress-mac-address]: [Cisco Press: Ethernet MAC Address (7.2)](https://www.ciscopress.com/articles/article.asp?p=3089352&seqNum=5) — a device discards a Frame whose destination MAC address doesn't match its own (7.2.3), and a broadcast Frame has the destination MAC address FF-FF-FF-FF-FF-FF (48 1s), is received and processed by every device, is flooded out every switch port except the incoming one, is not forwarded by a router, and is how ARP requests are sent (7.2.5)
 [^cisco-dot1q]: [Cisco: Inter-Switch Link and IEEE 802.1Q Frame Format](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html) — a trunk carries traffic for multiple VLANs over the same link, a device knows which VLAN traffic belongs to from its VLAN tag, the trunking device inserts the tag into the original Frame before sending it over the trunk, the receiving end removes the tag and forwards the Frame to its VLAN, 802.1Q is the IEEE standard for tagging Frames on a trunk, the tag is 4 bytes inserted in the original Ethernet header between the source address and Type/Length fields, because the Frame changes the trunking device recalculates the FCS, 802.1Q doesn't tag Frames on the native VLAN but tags all others, and both ends of a trunk must be set to the same native VLAN
 [^wiki-broadcast-domain]: [Wikipedia: Broadcast domain](https://en.wikipedia.org/wiki/Broadcast_domain) — each node ignores any Frame not addressed to its own MAC address or the broadcast address, routers form the boundaries between broadcast domains, and a VLAN defines a broadcast domain
 [^wiki-broadcast-storm]: [Wikipedia: Broadcast storm](https://en.wikipedia.org/wiki/Broadcast_storm) — a broadcast storm is an accumulation of broadcast traffic that can use so much of the network it can no longer carry normal traffic, most commonly caused by a switching loop, where switches repeatedly rebroadcast broadcasts because a Frame has no TTL
+[^cisco-rstp]: [Cisco: Understand Rapid Spanning Tree Protocol (802.1w)](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html) — the root port is the port closest to the root bridge in terms of path cost, and the root bridge is the only bridge without one; a port is designated if it can send the best BPDU on its segment; a port that is neither designated nor root is blocked, discards Frames and doesn't learn MAC addresses, needs to keep receiving BPDUs to stay blocked, and as an alternate port provides an alternate path to the root bridge that can replace the root port if it fails
+[^cisco-stp-config]: [Cisco: Configuring Spanning Tree Protocol (Catalyst 9300, IOS XE 16.12)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-12/configuration_guide/lyr2/b_1612_lyr2_9300_cg/configuring_spanning_tree_protocol.html) — each device acts as the root when powered up, a BPDU carries the bridge ID of the device the sender identifies as the root, superior information such as a lower bridge ID is kept, the default priority is 32768 and the hello time is 2 seconds, the priority is set in increments of 4096 and includes a 12-bit extended system ID equal to the VLAN ID, in Rapid PVST+ each VLAN runs its own spanning-tree instance with a single root, and root primary sets the priority to 24576 while root secondary changes it from 32768 to 28672

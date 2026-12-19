@@ -28,8 +28,8 @@
 - **2.3** Validate the accuracy of network documentation using CDP and LLDP
 - **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output
 - **2.5** Configure operations of the Rapid Per VLAN [[Switching#Spanning Tree|Spanning Tree Protocol]] (Rapid PVST+)
-	- **2.5.a** Root port, root bridge (primary/secondary), and other port names
-	- **2.5.b** Port states and roles
+	- **2.5.a** [[Switching#Root Port|Root port]], [[Switching#Root Bridge|root bridge]] ([[Switching#Primary and Secondary|primary/secondary]]), and other [[Switching#Designated Port|port names]]
+	- **2.5.b** Port states and [[Switching#Root Port|roles]]
 	- **2.5.c** PortFast
 	- **2.5.d** Root guard, loop guard, and BPDU guard
 
