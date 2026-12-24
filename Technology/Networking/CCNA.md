@@ -16,7 +16,7 @@
 ## 2.0 Switching and Network Access (25%)
 - **2.1** Configure network infrastructure connectivity (switch-to-switch and switch-to-router)
 	- **2.1.a** [[OSI Model#2. Data Link Layer|Layer 2]]/[[OSI Model#3. Network Layer|Layer 3]] physical interfaces
-	- **2.1.b** Layer 2 [[Switching#Trunk|802.1Q trunk]] interfaces
+	- **2.1.b** Layer 2 [[Trunk|802.1Q trunk]] interfaces
 	- **2.1.c** Layer 2/Layer 3 LACP port-channel/EtherChannel
 	- **2.1.d** Switch virtual interface (SVI)
 - **2.2** Configure Layer 2 switch port attributes for edge-host connectivity (VLAN, PoE, port channel, and LACP)
@@ -27,11 +27,11 @@
 	- **2.2.e** Network appliances
 - **2.3** Validate the accuracy of network documentation using CDP and LLDP
 - **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output
-- **2.5** Configure operations of the Rapid Per VLAN [[Switching#Spanning Tree|Spanning Tree Protocol]] (Rapid PVST+)
-	- **2.5.a** [[Switching#Root Port|Root port]], [[Switching#Root Bridge|root bridge]] ([[Switching#Primary and Secondary|primary/secondary]]), and other [[Switching#Designated Port|port names]]
-	- **2.5.b** [[Switching#Port States|Port states]] and [[Switching#Root Port|roles]]
-	- **2.5.c** [[Switching#PortFast|PortFast]]
-	- **2.5.d** Root guard, loop guard, and [[Switching#BPDU Guard|BPDU guard]]
+- **2.5** Configure operations of the Rapid Per VLAN [[Spanning Tree|Spanning Tree Protocol]] (Rapid PVST+)
+	- **2.5.a** [[Port Roles#Root Port|Root port]], [[Root Bridge|root bridge]] ([[Root Bridge#Primary and Secondary|primary/secondary]]), and other [[Port Roles#Designated Port|port names]]
+	- **2.5.b** [[Port States|Port states]] and [[Port Roles|roles]]
+	- **2.5.c** [[PortFast]]
+	- **2.5.d** Root guard, loop guard, and [[BPDU Guard|BPDU guard]]
 
 ---
 

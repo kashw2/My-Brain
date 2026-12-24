@@ -41,7 +41,7 @@ At each router the **[[OSI Model#Network Frame|Frame]]** is removed, the IP addr
 
 #### ARP Request Example
 
-The PC (`192.168.1.38`) wants to send a Frame to the Home router (`192.168.1.1`), but doesn't know the router's MAC address yet. So it sends an ARP request as a **[[Switching#Broadcast|Broadcast]]**, asking "Who has `192.168.1.1`?".[^rfc826]
+The PC (`192.168.1.38`) wants to send a Frame to the Home router (`192.168.1.1`), but doesn't know the router's MAC address yet. So it sends an ARP request as a **[[Broadcast]]**, asking "Who has `192.168.1.1`?".[^rfc826]
 
 | Device      | IP address     | Is it `192.168.1.1`? | What it does                                        |
 | ----------- | -------------- | -------------------- | --------------------------------------------------- |

@@ -1,0 +1,9 @@
+PortFast makes a port go straight to the **Forwarding** state when it comes up, instead of moving through the in-between **[[Port States]]** first.[^cisco-portfast][^cisco-rstp] It's off by default, and an admin turns it on for ports that connect to an end device, such as a PC or server, so the device can use the network straight away.[^cisco-portfast] Without it, the port has to wait for Spanning Tree to converge before it forwards.[^cisco-portfast]
+
+The risk is a **[[Switch]]** being plugged into a PortFast port by mistake. Because the port forwards straight away, Spanning Tree may not detect and block the loop, so Frames can loop and cause a **[[Broadcast|broadcast storm]]**.[^cisco-portfast]
+
+---
+## References
+
+[^cisco-portfast]: [Cisco: Configuring Optional Spanning-Tree Features (Catalyst 9300, IOS XE 16.12)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-12/configuration_guide/lyr2/b_1612_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) — PortFast immediately brings an interface to the forwarding state, bypassing the listening and learning states, so devices on interfaces connected to a single workstation or server can connect without waiting for spanning tree to converge; PortFast is disabled on all interfaces by default; and enabling it on an interface connected to a switch or hub could prevent spanning tree from detecting and disabling loops, which could cause broadcast storms
+[^cisco-rstp]: [Cisco: Understand Rapid Spanning Tree Protocol (802.1w)](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html) — RSTP has only three port states, merging the 802.1D disabled, blocking and listening states into a single discarding state, and its state table also lists learning and forwarding

@@ -80,7 +80,7 @@ A Network Frame (commonly referred to as a **Frame**) is the **[[#^d95b46|PDU]]*
 - Destination MAC Address[^wiki-eth]
 As well as a payload consisting of a single **[[#Packet]]**
 
-On a **[[Switching#Trunk|Trunk]]**, a switch also inserts an 802.1Q VLAN tag into this header.[^cisco-dot1q]
+On a **[[Trunk]]**, a switch also inserts an 802.1Q VLAN tag into this header.[^cisco-dot1q]
 ### Packet
 A **Packet** is the **[[#^d95b46|PDU]]** that exists at the **[[#3. Network Layer|Network Layer]]**. It consists of a single header with information on the:
 - Source IP Address
