@@ -6,7 +6,7 @@ In most cases, Layer 4 to Layer 7 are collapsed into a single layer (Layer 7) an
 
 The **Physical Layer** represents the transport of individual bits over a physical medium (such as copper, fiber, radio) on a network.
 
-The **[[PDU]]** for this layer is the [[PDU#Bit|Bit]]. It is not aware of anything else
+The **[[OSI Model#^d95b46|PDU]]** for this layer is the [[PDU#Bit|Bit]]. It is not aware of anything else
 
 ## 2. Data Link Layer
 
@@ -14,18 +14,18 @@ The **Data Link Layer** is responsible for organisation of individual bits (as t
 
 The MAC header lives at this Layer
 
-The **[[PDU]]** for this layer is the **[[PDU#Network Frame|Frame]]**
+The **[[OSI Model#^d95b46|PDU]]** for this layer is the **[[PDU#Network Frame|Frame]]**
 ## 3. Network Layer
 
 The **Network Layer** is responsible for [[Routing|routing]] packets between networks. The **Packet** specifically does not exist as a concept below this layer.
 
-The **[[PDU]]** for this layer is the **[[PDU#Packet|Packet]]**
+The **[[OSI Model#^d95b46|PDU]]** for this layer is the **[[PDU#Packet|Packet]]**
 
 ## 4. Transport Layer
 
 The **Transport Layer** implements various lower level transport protocols such as TCP and UDP. It is responsible the transport of data via **Segments** from a source to an application on the host via an address and a port.
 
-The **[[PDU]]** for this layer is the **[[PDU#Segment|Segment]]**
+The **[[OSI Model#^d95b46|PDU]]** for this layer is the **[[PDU#Segment|Segment]]**
 
 ## 5. Session Layer
 
@@ -37,7 +37,7 @@ The **Application Layer** operates with higher level client networking protocols
 
 The responsibility of this layer is to provide data for the lower layers.
 
-The **[[PDU]]** for this layer is **[[PDU#Data|Data]]**
+The **[[OSI Model#^d95b46|PDU]]** for this layer is **[[PDU#Data|Data]]**
 
 ---
 

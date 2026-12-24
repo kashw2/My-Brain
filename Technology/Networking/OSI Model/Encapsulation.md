@@ -1,4 +1,4 @@
-**Encapsulation** is the process of each layer wrapping the **[[PDU]]** from the layer above with its own header. The wrapped PDU becomes the payload of the new PDU.[^wiki-encap]
+**Encapsulation** is the process of each layer wrapping the **[[OSI Model#^d95b46|PDU]]** from the layer above with its own header. The wrapped PDU becomes the payload of the new PDU.[^wiki-encap]
 
 When sending, the PDUs are built from the top layer down:
 

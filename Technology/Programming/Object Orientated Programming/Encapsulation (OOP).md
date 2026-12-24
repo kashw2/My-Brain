@@ -1,4 +1,4 @@
-**Encapsulation** is the bundling of data with the methods that operate on it, while restricting direct access to that data from outside the [[Object]]. Not to be confused with [[Encapsulation Diagram]] in [[Networking]].
+**Encapsulation** is the bundling of data with the methods that operate on it, while restricting direct access to that data from outside the [[Object]]. Not to be confused with [[Encapsulation]] in [[Networking]].
 
 ---
 
