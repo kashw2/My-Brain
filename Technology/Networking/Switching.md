@@ -190,6 +190,8 @@ A port's **state** is what it's doing with **[[OSI Model#Network Frame|Frames]]*
 - **Learning:** the port still doesn't forward Frames, but it adds their source MAC addresses to its **[[#MAC Address Table]]**.[^wiki-stp][^cisco-rstp]
 - **Forwarding:** normal operation. The port receives and forwards Frames, and keeps learning MAC addresses.[^wiki-stp][^cisco-rstp]
 
+### PortFast
+
 ---
 ## References
 
