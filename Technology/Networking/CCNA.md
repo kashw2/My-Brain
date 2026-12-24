@@ -31,7 +31,7 @@
 	- **2.5.a** [[Switching#Root Port|Root port]], [[Switching#Root Bridge|root bridge]] ([[Switching#Primary and Secondary|primary/secondary]]), and other [[Switching#Designated Port|port names]]
 	- **2.5.b** [[Switching#Port States|Port states]] and [[Switching#Root Port|roles]]
 	- **2.5.c** [[Switching#PortFast|PortFast]]
-	- **2.5.d** Root guard, loop guard, and BPDU guard
+	- **2.5.d** Root guard, loop guard, and [[Switching#BPDU Guard|BPDU guard]]
 
 ---
 
