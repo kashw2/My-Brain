@@ -1,44 +1,6 @@
-## Purpose
-
-**Subnetting** is dividing a network into smaller networks.[^wiki-subnet] Each one is set by a **[[IP Address#Subnet Mask|Subnet Mask]]**, and the mask tells you how many addresses the network holds and which **[[IP Address#Network and Broadcast Addresses|Network and Broadcast Addresses]]** an address belongs to.
-
-### Terminology
- - **[[#From a mask|Partial Octet]]**: The mask Octet that isn't `255` or `0`, where the Network Part ends
- - **[[#Finding the Block|Block Size]]**: The step between Network Addresses, in the Octet where the Prefix ends
- - **[[#Finding the Block|Boundary]]**: Where a network can start: a multiple of its Block Size
- - **[[#From a mask|Magic Number]]**: `256 −` the Partial Octet. It's the Block Size and the step between Network Addresses
-
----
-
-## The nine Octet values
-
-The `1`s fill from the left with no gaps, so each Octet can only be one of nine values:
-
-| `1`s  | 0   | 1     | 2     | 3     | 4     | 5     | 6     | 7     | 8     |
-| ----- | --- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| Octet | `0` | `128` | `192` | `224` | `240` | `248` | `252` | `254` | `255` |
-
-### Calculating instead of memorising
-
-It all comes from one formula, where `0`s is the number of `0` bits in the Octet:
-
-**Octet value = 256 − 2^(`0`s)** — and that same **2^(`0`s)** is how many addresses the network holds when the mask splits the last Octet.
-
-| To find…                  | Use                    | Example                                   |
-| ------------------------- | ---------------------- | ----------------------------------------- |
-| Octet value from the `1`s | 256 − 2^(`0`s)         | 3 `1`s → 5 `0`s → 256 − 2⁵ = `224`        |
-| `1`s from an Octet value  | 256 − value = 2^(`0`s) | `240` → 256 − 240 = 2⁴ → 4 `0`s, 4 `1`s   |
-| Addresses in the network  | 2^(`0`s)               | `192` → 256 − 192 = 2⁶ = **64** (a `/26`) |
-
-**Example** — `255.255.255.224`: 256 − 224 = **32** = 2⁵, so 5 `0`s and 3 `1`s. The three `1`s extend the Prefix to `/27` (24 + 3), and the 2⁵ = **32** addresses per network match the **[[IP Address#Prefix|Prefix]]** count 2^(32 − 27) = 2⁵ = **32**.
-
----
-
-## Finding the Block
-
 A network can only start on a **boundary**: a multiple of its **block size**, in the Octet where the Prefix ends. The Network Address is the start of the block an address falls in, not the address itself.
 
-### Steps
+## Steps
 
 The boundaries are in the Octet the Prefix ends in:
 
@@ -67,7 +29,7 @@ The block size is only the number of addresses when the Prefix ends in the 4th O
 
 ![[Line Method]]
 
-### Why boundaries are multiples of the block size
+## Why boundaries are multiples of the block size
 
 A Network Address has every Host Part bit set to `0`. With 6 `0`s in the Octet, the last 6 bits are only all `0` at four values:
 
@@ -79,11 +41,11 @@ So `192.168.1.60` and `192.168.1.70` are **not** on the same `/26` network: `.60
 
 ![[Network Boundaries]]
 
-### From a mask
+## From a mask
 
 With a mask in place of a Prefix, the block size is `256 −` the **partial Octet**: the mask Octet that isn't `255` or `0`. This is called the **magic number**. For `255.255.192.0`, 256 − 192 = **64** in the 3rd Octet, the same as `/18`.
 
-### Masks with no partial Octet
+## Masks with no partial Octet
 
 With `/8`, `/16`, `/24` or `/32`, the Prefix ends exactly at the end of an Octet, so there are no boundaries to find. Keep the Network Part Octets, then set the rest to `0` for the Network Address and `255` for the Broadcast Address. For `192.168.1.38`:
 
@@ -95,9 +57,3 @@ With `/8`, `/16`, `/24` or `/32`, the Prefix ends exactly at the end of an Octet
 | `/32`  | `255.255.255.255` | None          | `192.168.1.38`  | `192.168.1.38`    |
 
 With `/32` there's no Host Part to change, so the network is just the one address.
-
----
-
-## References
-
-[^wiki-subnet]: [Wikipedia: Subnet](https://en.wikipedia.org/wiki/Subnet) — dividing a network into two or more networks is called subnetting

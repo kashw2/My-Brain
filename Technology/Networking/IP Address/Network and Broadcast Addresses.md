@@ -24,7 +24,7 @@ You can also count: the Broadcast Address is the Network Address + the number of
 
 Losing these two leaves **254** addresses for devices in a `/24`, and **62** in a `/26`.[^wiki-subnet]
 
-To find which network an address is in, see **[[Subnetting#Finding the Block|Finding the Block]]**.
+To find which network an address is in, see **[[Finding the Block]]**.
 
 ---
 

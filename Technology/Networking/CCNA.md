@@ -1,7 +1,7 @@
 ## 1.0 Network Infrastructure and Connectivity (25%)
 - **1.1** Diagnose interface and cable (copper and fiber) issues such as collisions, errors, mismatched duplex, speed, distance, interface, signal levels, pin out, and cable types
 - **1.2** Describe the role and function of hypervisors, virtual machines, and containers
-- **1.3** Troubleshoot [[IP Address|IPv4 address]] configuration, assignment, and [[Subnetting|subnetting]] ([[IP Address#Public Address|public]] and [[IP Address#Private Address|private]])
+- **1.3** Troubleshoot [[IP Address|IPv4 address]] configuration, assignment, and [[Subnetting|subnetting]] ([[Public Address|public]] and [[Private Address|private]])
 - **1.4** Troubleshoot IPv6 address configuration, assignment, and prefix sizing (unicast and modified EUI 64)
 - **1.5** Describe wireless principles
 	- **1.5.a** Band and channel selection
@@ -15,7 +15,7 @@
 
 ## 2.0 Switching and Network Access (25%)
 - **2.1** Configure network infrastructure connectivity (switch-to-switch and switch-to-router)
-	- **2.1.a** [[OSI Model#2. Data Link Layer|Layer 2]]/[[OSI Model#3. Network Layer|Layer 3]] physical interfaces
+	- **2.1.a** [[Layers#2. Data Link Layer|Layer 2]]/[[Layers#3. Network Layer|Layer 3]] physical interfaces
 	- **2.1.b** Layer 2 [[Trunk|802.1Q trunk]] interfaces
 	- **2.1.c** Layer 2/Layer 3 LACP port-channel/EtherChannel
 	- **2.1.d** Switch virtual interface (SVI)
@@ -36,9 +36,9 @@
 ---
 
 ## 3.0 IP Routing (20%)
-- **3.1** Interpret a [[Routing#Routing Table|routing table]] to identify the [[Routing#Hop|next hop]] for a packet (routing protocol, [[Routing#Prefix|prefix]]/[[IP Address#Subnet Mask|mask]], administrative distance, metric, and [[Routing#Default Route|default route]])
+- **3.1** Interpret a [[Routing Table|routing table]] to identify the [[Hop|next hop]] for a packet (routing protocol, [[Prefix|prefix]]/[[Subnet Mask|mask]], administrative distance, metric, and [[Routing Table#Default Route|default route]])
 - **3.2** Troubleshoot IPv4 and IPv6 static routing
-	- **3.2.a** [[Routing#Default Route|Default route]]
+	- **3.2.a** [[Routing Table#Default Route|Default route]]
 	- **3.2.b** Network route
 	- **3.2.c** Host route
 	- **3.2.d** Floating static
@@ -60,7 +60,7 @@
 - **4.6** Configure IPv4 access control lists (standard, extended, numbered, and named ACLs)
 - **4.7** Configure Layer 2 security features
 	- **4.7.a** DHCP snooping
-	- **4.7.b** Dynamic [[Routing#ARP|ARP]] inspection
+	- **4.7.b** Dynamic [[ARP]] inspection
 	- **4.7.c** Storm control
 	- **4.7.d** RA guard
 	- **4.7.e** Port security

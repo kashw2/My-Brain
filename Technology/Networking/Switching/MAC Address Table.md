@@ -10,7 +10,7 @@ A **[[Switch]]** keeps a **MAC Address Table** that records which port each MAC 
 
 The mapping isn't 1:1, it's many-to-one. One port can have many MAC addresses, which is common when the port connects to another switch, but each MAC address is only on one port.[^ciscopress-mac-table] In the table above, port 4 connects to Switch 2, so both devices on Switch 2 are reachable through port 4.
 
-When a **[[OSI Model#Network Frame|Frame]]** arrives, the switch looks up its destination MAC address in the table:
+When a **[[PDU#Network Frame|Frame]]** arrives, the switch looks up its destination MAC address in the table:
 - **Found:** the Frame goes out of that port only.[^ciscopress-mac-table]
 - **Not found:** the switch **[[Flooding|floods]]** it.[^ciscopress-mac-table] Each device that gets a copy discards it unless the destination MAC address is its own.[^ciscopress-mac-address]
 

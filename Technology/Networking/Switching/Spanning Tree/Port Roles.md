@@ -15,7 +15,7 @@ If two ports tie on cost, the switch picks the port whose neighbour has the lowe
 
 ## Designated Port
 
-Each link has one **Designated Port**: the end that can send the best path to the root onto that link, which is the end with the lowest root path cost. It forwards **[[OSI Model#Network Frame|Frames]]** onto the link.[^cisco-rstp][^wiki-stp] If both ends tie on cost, the switch with the lower Bridge ID wins.[^wiki-stp]
+Each link has one **Designated Port**: the end that can send the best path to the root onto that link, which is the end with the lowest root path cost. It forwards **[[PDU#Network Frame|Frames]]** onto the link.[^cisco-rstp][^wiki-stp] If both ends tie on cost, the switch with the lower Bridge ID wins.[^wiki-stp]
 
 On a link from the root bridge, the root's end is the Designated Port, because its root path cost is 0 and no other port can beat it.[^wiki-stp][^cisco-rstp]
 

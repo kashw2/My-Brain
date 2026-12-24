@@ -1,4 +1,4 @@
-**Flooding** is sending a **[[OSI Model#Network Frame|Frame]]** out of every port except the one it arrived on.[^wiki-bridge]
+**Flooding** is sending a **[[PDU#Network Frame|Frame]]** out of every port except the one it arrived on.[^wiki-bridge]
 
 A switch floods when the destination MAC address isn't in its **[[MAC Address Table]]**, so it doesn't know which port leads to the device. Sending a copy out of every port means the Frame still reaches the device, wherever it is.[^ciscopress-mac-table][^wiki-bridge] When that device replies, the switch learns its port, so later Frames to it go out of that one port only.[^wiki-bridge]
 

@@ -1,8 +1,8 @@
-A **Trunk** is one link, usually between two **[[Switch|switches]]**, that carries **[[OSI Model#Network Frame|Frames]]** for several **[[VLAN|VLANs]]**.[^cisco-dot1q][^wiki-vlan] Without one, the switches would need a separate cable for each VLAN.[^wiki-vlan]
+A **Trunk** is one link, usually between two **[[Switch|switches]]**, that carries **[[PDU#Network Frame|Frames]]** for several **[[VLAN|VLANs]]**.[^cisco-dot1q][^wiki-vlan] Without one, the switches would need a separate cable for each VLAN.[^wiki-vlan]
 
 A Frame has no field saying which VLAN it belongs to, so the sending switch inserts an **802.1Q** tag holding the VLAN number. The switch at the other end reads the tag, removes it, and only forwards the Frame to ports in that VLAN.[^cisco-dot1q][^wiki-vlan] End devices never see the tag.[^cisco-dot1q]
 
-The tag is 4 bytes, inserted into the **[[OSI Model#Network Frame|Frame's header]]** after the source MAC address. Because the Frame changes, the FCS is recalculated.[^cisco-dot1q]
+The tag is 4 bytes, inserted into the **[[PDU#Network Frame|Frame's header]]** after the source MAC address. Because the Frame changes, the FCS is recalculated.[^cisco-dot1q]
 
 | Destination MAC | Source MAC | **802.1Q tag (4 bytes)** | Type/Length | Data | FCS |
 | --------------- | ---------- | ------------------------ | ----------- | ---- | --- |

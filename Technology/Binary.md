@@ -27,7 +27,7 @@ Go left to right through the **[[#Bit Value|Bit Values]]**, and at each bit subt
  - **It works** (the answer is `0` or more): write `1`, and the answer is what's left for the next bit
  - **Too big** (the answer would go below `0`): write `0`, and what's left stays the same
 
-For `38`, the last **[[IP Address#Structure|Octet]]** of the **[[IP Address]]** `192.168.1.38`:
+For `38`, the last **[[IP Address Structure|Octet]]** of the **[[IP Address]]** `192.168.1.38`:
 
 ![[Converting to Binary|700]]
 

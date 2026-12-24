@@ -1,4 +1,4 @@
-A port's **state** is what it's doing with **[[OSI Model#Network Frame|Frames]]** right now. It's separate from its role, which is the job it was given.[^cisco-rstp] Rapid PVST+ has only 3 states:[^cisco-rstp]
+A port's **state** is what it's doing with **[[PDU#Network Frame|Frames]]** right now. It's separate from its role, which is the job it was given.[^cisco-rstp] Rapid PVST+ has only 3 states:[^cisco-rstp]
 
 | State          | Forwards Frames? | Learns MAC Addresses? |
 | -------------- | ---------------- | --------------------- |
