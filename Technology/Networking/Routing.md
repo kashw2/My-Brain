@@ -61,7 +61,7 @@ Sending a request from `192.168.1.38` (a device on a home network) to `31.91.21.
 4. **The last router**, on the destination's network, uses **[[#ARP]]** to find the MAC address of `31.91.21.8` and delivers the Frame directly to it.
 5. **The destination** **[[OSI Model#Decapsulation|decapsulates]]** the Frame back into the Packet, Segment and Data.
 
-![[Example Journey]]
+![[Example Journey Diagram]]
 
 ### NAT (Network Address Translation)
 
@@ -126,7 +126,7 @@ The **Default Route** (`0.0.0.0/0`) matches every address. It means "if nothing 
 
 Without aggregation, every router in the default-free zone would need an entry for every small network on the internet.[^rfc4632]
 
-![[Route Aggregation]]
+![[Route Aggregation Diagram]]
 
 ### What Counts as Aggregation
 
