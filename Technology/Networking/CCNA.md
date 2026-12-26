@@ -1,4 +1,4 @@
-d## 1.0 Network Infrastructure and Connectivity (25%)
+## 1.0 Network Infrastructure and Connectivity (25%)
 - **1.1** Diagnose interface and cable (copper and fiber) issues such as collisions, errors, mismatched duplex, speed, distance, interface, signal levels, pin out, and cable types
 - **1.2** Describe the role and function of hypervisors, virtual machines, and containers
 - **1.3** Troubleshoot [[IP Address|IPv4 address]] configuration, assignment, and [[Subnetting|subnetting]] ([[Public Address|public]] and [[Private Address|private]])
