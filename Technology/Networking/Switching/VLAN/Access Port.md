@@ -1,6 +1,6 @@
 An **Access Port** is a **[[Switch]]** port that belongs to one **[[VLAN]]**. The only exception is a **[[Voice VLAN]]**, which an Access Port can also carry for an IP phone.[^cisco-int]
 
-Frames cross an Access Port without a VLAN tag, so the device plugged into it never sees one.[^cisco-int] The switch decides which VLAN a Frame is in from the port it arrived on,[^cisco-int] and only sends it out of ports in that same VLAN.[^cisco-vlan] Devices in different VLANs can't reach each other without a **[[Router]]**.[^cisco-int]
+Frames cross an Access Port without a **[[Trunk|VLAN tag]]**, so the device plugged into it never sees one.[^cisco-int] The switch decides which VLAN a Frame is in from the port it arrived on,[^cisco-int] and only sends it out of ports in that same VLAN.[^cisco-vlan] Devices in different VLANs can't reach each other without a **[[Router]]**.[^cisco-int]
 
 ## Example
 
