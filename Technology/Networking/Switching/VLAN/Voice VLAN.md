@@ -1,10 +1,12 @@
-A **Voice VLAN** is a second **[[VLAN]]** on an **[[Access Port]]**, used for an IP phone's traffic. The port carries one VLAN for voice and another for data from the device plugged into the phone.[^cisco-voice]
+ A **Voice VLAN** is a second **[[VLAN]]** on an **[[Access Port]]**, used for an IP phone's traffic. The port carries one VLAN for voice and another for data from the device plugged into the phone.[^cisco-voice]
 
 An IP phone has a small switch built in: one port connects to the **[[Switch]]**, and another connects to a PC.[^cisco-voice] This lets one switch port serve both devices.
 
 The voice traffic is kept separate so it can be given priority, because the sound quality of a call can get worse if its data is sent unevenly.[^cisco-voice]
 
 ## Example
+
+![[Voice VLAN Example|692]]
 
 | Device   | Plugged into  | Frames it sends | VLAN        |
 | -------- | ------------- | --------------- | ----------- |
